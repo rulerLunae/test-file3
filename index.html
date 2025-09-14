@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silma Coffee</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+</head>
+  <script src="https://kit.fontawesome.com/4a1c54d5c2.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <section class="title">Silma Coffee☕</section>
+            <nav>
+                <ul>
+                    <li><a href="#">Кава</a></li>
+                    <li><a href="#">Чай</a></li>
+                    <li><a href="#">Аксесуари</a></li>
+                    <li><a href="#">Бронювання</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Про нас</a></li>
+                </ul>
+            </nav>
+        </div>
+  </header>
+
+  <main>
+    <section class="slider">
+      <div class="slider">
+        <div class="slide active">☕ Насолоджуйся моментом</div>
+        <div class="slide">🍪 Кава + булочка = щастя</div>
+        <div class="slide">🌿 Натуральні смаки, затишна атмосфера</div>
+        <div class="slide">💛 Тепло. Затишок. Кава.</div>
+        <div class="slide">✨ Кав'ярня твоїх зустрічей</div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="about-container">
+        <div class="about-title"><h2>Про нас</h2></div>
+        <div class="about-text"><p>Silma Coffee — це не просто кава, це маленький світ тепла посеред метушні міста. Тут пахне свіжомеленою кавою, домашніми десертами та спокоєм. Ми створюємо місце, куди хочеться повертатися знову й знову.</p></div>
+      </div>
+    </section>
+
+    <section class="menu">
+      <h2>Меню</h2>
+        <div class="grid">
+          <div class="item">
+            <span class="default">Еспресо-Макіято</span>
+            <span class="hover">Espresso Macchiato</span>
+          </div>
+
+          <div class="item">
+            <span class="default">Капучино з ванільним молоком</span>
+            <span class="hover">Cappuccino with Vanilla Milk</span>
+          </div>
+
+          <div class="item">
+            <span class="default">Лате з корицею</span>
+            <span class="hover">Cinnamon Latte</span>
+          </div>
+
+          <div class="item">
+            <span class="default">Чай з цитрусом</span>
+            <span class="hover">Citrus Tea</span>
+          </div>
+
+          <div class="item">
+            <span class="default">Імбирне печиво</span>
+            <span class="hover">Ginger Cookie</span>
+          </div>
+
+          <div class="item">
+            <span class="default">Бутерброд</span>
+            <span class="hover">Sandwich</span>
+          </div>
+        </div>
+    </section>
+
+    <section class="contacts">
+      <section class="contacts-label">
+        <h2>Бажаєш випити кави, забронювати столик чи замовити доставку?</h2>
+      </section>
+      <div class="contacts-content">
+        <p>Наші доставщики найшвидщі в місті! Кажуть, іноді вони приїжджають раніше, ніж ти встигаєш натиснути “Замовити”</p>
+        <p>Тому твоя кава завжди встигає ще гарячою!</p>
+      </div>
+
+      <div class="order-buttons">
+        <a href="tel:+380123456789" class="order-button">Замовити</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Кав'ярня Silma</p>
+    <div class="social">
+      <a href="tel:+380123456789">Зателефонувати</a>
+      <a href="mailto:info@silma.com">Написати листа</a>
+      <a href="https://t.me/pipikaka" target="_blank">Telegram</a>
+      <a href="https://wa.me/380123456789" target="_blank">WhatsApp</a>
+    </div>
+  </footer>
+
+</body>
+
+<script>
+  let slides = document.querySelectorAll(".slide");
+  let index = 0;
+
+  function showNextSlide() {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+  }
+
+  setInterval(showNextSlide, 3000);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const links = document.querySelectorAll("header nav a");
+
+    links.forEach((link, index) => {
+      link.addEventListener("mouseenter", () => {
+        links.forEach((other, i) => {
+          other.classList.remove("shift-left", "shift-right");
+          if (i > index) {
+            other.classList.add("shift-right");
+          } else if (i < index) {
+            other.classList.add("shift-left");
+          }
+        });
+      });
+
+      link.addEventListener("mouseleave", () => {
+        links.forEach((other) => {
+          other.classList.remove("shift-left", "shift-right");
+        });
+      });
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const items = document.querySelectorAll(".grid .item");
+
+    items.forEach((item, index) => {
+      item.addEventListener("mouseenter", () => {
+        items.forEach((other, i) => {
+          other.classList.remove("shift-left", "shift-right");
+          if (i > index) {
+            other.classList.add("shift-right");
+          } else if (i < index) {
+            other.classList.add("shift-left");
+          }
+        });
+      });
+
+      item.addEventListener("mouseleave", () => {
+        items.forEach((other) => {
+          other.classList.remove("shift-left", "shift-right");
+        });
+      });
+    });
+  });
+
+
+</script>
+
+</html>
